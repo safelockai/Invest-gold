@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investe Gold - Simulador de Conta Bancária</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            300: '#fdf6b2',
+                            500: '#e3b341',
+                            700: '#c89b3c',
+                            900: '#8c6d1f'
+                        },
+                        dark: {
+                            900: '#0f0f0f',
+                            800: '#1a1a1a',
+                            700: '#262626'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-pattern {
+            background-color: #0f0f0f;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e3b341' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(227, 179, 65, 0.3);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(145deg, #e3b341, #c89b3c);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            background: linear-gradient(145deg, #c89b3c, #e3b341);
+            box-shadow: 0 5px 15px rgba(227, 179, 65, 0.4);
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(90deg, #0f0f0f, #e3b341, #0f0f0f);
+            background-size: 200% auto;
+            animation: shimmer 3s infinite linear;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -100% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .app-showcase {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+        
+        .termux-info {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+            border-left: 4px solid #e3b341;
+        }
+        
+        .code-block {
+            background: #1a1a1a;
+            border: 1px solid #e3b341;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: monospace;
+            position: relative;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(227, 179, 65, 0.2);
+            border: none;
+            color: #e3b341;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(227, 179, 65, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-white">
+    <!-- Header/Navigation -->
+    <header class="fixed w-full z-50 bg-dark-900 bg-opacity-90 backdrop-blur-sm border-b border-gold-700">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <span class="text-2xl font-bold text-gold-500"><i class="fas fa-coins mr-2"></i>Investe Gold</span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-gold-500 transition">Início</a>
+                <a href="#features" class="hover:text-gold-500 transition">Recursos</a>
+                <a href="#how-it-works" class="hover:text-gold-500 transition">Como Funciona</a>
+                <a href="#termux" class="hover:text-gold-500 transition">Termux</a>
+                <a href="#usage" class="hover:text-gold-500 transition">Como Usar</a>
+            </nav>
+            
+            <a href="https://pay.cakto.com.br/fkjbyff_554431" class="btn-gold text-dark-900 font-semibold py-2 px-6 rounded-full">Comprar Agora</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-pattern pt-32 pb-20">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Simule uma <span class="text-gold-500">conta bancária real</span> com o Investe Gold</h1>
+                <p class="text-xl text-gray-300 mb-8">O aplicativo perfeito para praticar transações financeiras sem riscos. Experimente a sensação de ter saldos elevados e operar como um grande investidor.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="https://pay.cakto.com.br/fkjbyff_554431" class="btn-gold text-dark-900 font-semibold py-3 px-8 rounded-full text-center">Comprar Investe Gold</a>
+                    <a href="#features" class="border border-gold-500 text-gold-500 font-semibold py-3 px-8 rounded-full text-center">Conhecer Recursos</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="app-showcase p-8 w-full max-w-md">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-gold-500">Investe Gold</h2>
+                        <p class="text-gray-400">Seu banco de investimentos</p>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <p class="text-gray-400 mb-2">Saldo conta digital</p>
+                        <p class="text-3xl font-bold">R$ 10.350,75</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-dark-700 rounded-lg p-4 text-center">
+                            <div class="text-gold-500 text-2xl mb-2">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <p class="text-sm">Pix e Transferir</p>
+                        </div>
+                        <div class="bg-dark-700 rounded-lg p-4 text-center">
+                            <div class="text-gold-500 text-2xl mb-2">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <p class="text-sm">Pagar com PIX</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark-800 rounded-xl p-4 mb-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-semibold">Cartão InvestGold</h3>
+                            <span class="text-xs text-gold-500">Mostrar mais →</span>
+                        </div>
+                        <p class="text-sm text-gray-400">O cartão ideal para quem investe em ouro e ativos de valor</p>
+                    </div>
+                    
+                    <div class="bg-dark-800 rounded-xl p-4">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-semibold">Cartões InvestGold</h3>
+                            <span class="text-xs text-gold-500">Pedir cartão</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Solicite o cartão black com benefícios exclusivos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-dark-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Recursos Exclusivos</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">O Investe Gold oferece uma experiência bancária simulada completa e realista</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card bg-dark-700 p-8 rounded-lg border border-gold-900 transition duration-300">
+                    <div class="text-gold-500 text-3xl mb-4">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Saldo Personalizável</h3>
+                    <p class="text-gray-300">Defina seu saldo inicial e simule transações com valores realistas.</p>
+                </div>
+                
+                <div class="feature-card bg-dark-700 p-8 rounded-lg border border-gold-900 transition duration-300">
+                    <div class="text-gold-500 text-3xl mb-4">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Scanner de QR Code</h3>
+                    <p class="text-gray-300">Escaneie qualquer QR code de pagamento e simule transações com dados realistas.</p>
+                </div>
+                
+                <div class="feature-card bg-dark-700 p-8 rounded-lg border border-gold-900 transition duration-300">
+                    <div class="text-gold-500 text-3xl mb-4">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Comprovantes Realistas</h3>
+                    <p class="text-gray-300">Gere comprovantes com data e hora corretas, valores personalizáveis e IDs de transação.</p>
+                </div>
+                
+                <div class="feature-card bg-dark-700 p-8 rounded-lg border border-gold-900 transition duration-300">
+                    <div class="text-gold-500 text-3xl mb-4">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Extrato Detalhado</h3>
+                    <p class="text-gray-300">Acompanhe todas as transações simuladas em um extrato bancário completo.</p>
+                </div>
+                
+                <div class="feature-card bg-dark-700 p-8 rounded-lg border border-gold-900 transition duration-300">
+                    <div class="text-gold-500 text-3xl mb-4">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Interface Realista</h3>
+                    <p class="text-gray-300">Design inspirado nos maiores bancos brasileiros para uma experiência autêntica.</p>
+                </div>
+                
+                <div class="feature-card bg-dark-700 p-8 rounded-lg border border-gold-900 transition duration-300">
+                    <div class="text-gold-500 text-3xl mb-4">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Seguro e Offline</h3>
+                    <p class="text-gray-300">Funciona totalmente offline sem coletar nenhum dado pessoal ou bancário real.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16">
+                <a href="https://pay.cakto.com.br/fkjbyff_554431" class="btn-gold text-dark-900 font-semibold py-3 px-8 rounded-full text-center inline-block">Comprar Investe Gold</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-dark-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Como Funciona</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">O Investe Gold roda dentro do Termux, um emulador de terminal Linux para Android</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <div class="relative">
+                        <div class="absolute -left-4 top-0 h-full gold-gradient w-1 rounded-full"></div>
+                        
+                        <div class="mb-10 ml-8">
+                            <div class="flex items-center mb-2">
+                                <div class="flex items-center justify-center w-10 h-10 rounded-full bg-gold-500 text-dark-900 font-bold mr-4">1</div>
+                                <h3 class="text-xl font-semibold">Baixe o Termux</h3>
+                            </div>
+                            <p class="text-gray-300 ml-14">Instale o Termux da Play Store ou F-Droid para executar o Investe Gold.</p>
+                        </div>
+                        
+                        <div class="mb-10 ml-8">
+                            <div class="flex items-center mb-2">
+                                <div class="flex items-center justify-center w-10 h-10 rounded-full bg-gold-500 text-dark-900 font-bold mr-4">2</div>
+                                <h3 class="text-xl font-semibold">Compre o Investe Gold</h3>
+                            </div>
+                            <p class="text-gray-300 ml-14">Adquira o programa através do nosso link oficial de pagamento.</p>
+                        </div>
+                        
+                        <div class="mb-10 ml-8">
+                            <div class="flex items-center mb-2">
+                                <div class="flex items-center justify-center w-10 h-10 rounded-full bg-gold-500 text-dark-900 font-bold mr-4">3</div>
+                                <h3 class="text-xl font-semibold">Execute no Termux</h3>
+                            </div>
+                            <p class="text-gray-300 ml-14">Siga as instruções para instalar e executar o Investe Gold no Termux.</p>
+                        </div>
+                        
+                        <div class="ml-8">
+                            <div class="flex items-center mb-2">
+                                <div class="flex items-center justify-center w-10 h-10 rounded-full bg-gold-500 text-dark-900 font-bold mr-4">4</div>
+                                <h3 class="text-xl font-semibold">Simule Transações</h3>
+                            </div>
+                            <p class="text-gray-300 ml-14">Comece a usar todas as funcionalidades do simulador bancário.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-2/5">
+                    <div class="bg-dark-800 border border-gold-700 rounded-xl p-6">
+                        <div class="text-center mb-6">
+                            <h3 class="text-xl font-bold text-gold-500">Interface do Investe Gold</h3>
+                            <p class="text-sm text-gray-400">Visualização simulada do programa em execução</p>
+                        </div>
+                        
+                        <div class="bg-dark-700 rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-400">Saldo Disponível</span>
+                                <i class="fas fa-eye text-gold-500"></i>
+                            </div>
+                            <p class="text-2xl font-semibold">R$ 10.350,75</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-4 gap-3 mb-6">
+                            <div class="bg-dark-700 rounded-lg p-3 text-center">
+                                <div class="text-gold-500 mb-1">
+                                    <i class="fas fa-barcode"></i>
+                                </div>
+                                <p class="text-xs">Pagar</p>
+                            </div>
+                            <div class="bg-dark-700 rounded-lg p-3 text-center">
+                                <div class="text-gold-500 mb-1">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <p class="text-xs">Transferir</p>
+                            </div>
+                            <div class="bg-dark-700 rounded-lg p-3 text-center">
+                                <div class="text-gold-500 mb-1">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <p class="text-xs">Depositar</p>
+                            </div>
+                            <div class="bg-dark-700 rounded-lg p-3 text-center">
+                                <div class="text-gold-500 mb-1">
+                                    <i class="fas fa-qrcode"></i>
+                                </div>
+                                <p class="text-xs">Ler QR</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-dark-700 rounded-lg p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <h4 class="font-semibold">Funcionalidades</h4>
+                                <span class="text-xs text-gold-500">Ver tudo</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-gold-900 flex items-center justify-center">
+                                            <i class="fas fa-credit-card text-gold-500 text-sm"></i>
+                                        </div>
+                                        <div class="ml-3">
+                                            <p class="text-sm">Cartão Virtual</p>
+                                            <p class="text-xs text-gray-400">Simulação</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-gold-500">→</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-gold-900 flex items-center justify-center">
+                                            <i class="fas fa-chart-line text-gold-500 text-sm"></i>
+                                        </div>
+                                        <div class="ml-3">
+                                            <p class="text-sm">Investimentos</p>
+                                            <p class="text-xs text-gray-400">Simulação</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-gold-500">→</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16">
+                <a href="https://pay.cakto.com.br/fkjbyff_554431" class="btn-gold text-dark-900 font-semibold py-3 px-8 rounded-full text-center inline-block">Comprar Investe Gold</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Termux Section -->
+    <section id="termux" class="py-20 bg-dark-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Sobre o Termux</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">O emulador de terminal Linux para Android que executa o Investe Gold</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <div class="termux-info p-8 rounded-lg">
+                        <h3 class="text-2xl font-semibold text-gold-500 mb-4">O que é o Termux?</h3>
+                        <p class="text-gray-300 mb-4">Termux é um emulador de terminal Android e aplicativo de ambiente Linux que funciona diretamente sem necessidade de root ou configuração especial.</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-lg font-semibold mb-2 text-gold-500">Por que usamos o Termux?</h4>
+                            <ul class="text-gray-300 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-gold-500 mr-2 mt-1"></i>
+                                    <span>Fornece um ambiente Linux completo no Android</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-gold-500 mr-2 mt-1"></i>
+                                    <span>Permite executar programas em Python e outras linguagens</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-gold-500 mr-2 mt-1"></i>
+                                    <span>Oferece total controle sobre o sistema</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-gold-500 mr-2 mt-1"></i>
+                                    <span>É seguro e não requer acesso root</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <a href="https://play.google.com/store/apps/details?id=com.termux" class="btn-gold text-dark-900 font-semibold py-2 px-6 rounded-full inline-block">Instalar Termux</a>
+                    </div>
+                </div>
+                
+                <div class="md:w-2/5">
+                    <div class="bg-dark-900 border border-gold-700 rounded-xl p-6">
+                        <div class="text-center mb-6">
+                            <h3 class="text-xl font-bold text-gold-500">Próximos Passos</h3>
+                            <p class="text-sm text-gray-400">Como obter o Investe Gold após instalar o Termux</p>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-gold-500 mb-2">1. Instale o Termux</h4>
+                                <p class="text-sm text-gray-300">Baixe o Termux da Play Store ou F-Droid</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-gold-500 mb-2">2. Compre o Investe Gold</h4>
+                                <p class="text-sm text-gray-300">Clique no botão abaixo para adquirir o programa</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-gold-500 mb-2">3. Siga as instruções</h4>
+                                <p class="text-sm text-gray-300">Execute os comandos no Termux para instalar o programa</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-gold-500 mb-2">4. Comece a usar</h4>
+                                <p class="text-sm text-gray-300">Execute o Investe Gold e aproveite todas as funcionalidades</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 text-center">
+                            <a href="https://pay.cakto.com.br/fkjbyff_554431" class="btn-gold text-dark-900 font-semibold py-3 px-8 rounded-full inline-block w-full">Comprar Investe Gold</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Usage Instructions Section -->
+    <section id="usage" class="py-20 bg-dark-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Como Usar o Investe Gold</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Siga estes passos após adquirir o programa</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-dark-800 rounded-xl p-8 border border-gold-700">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-gold-500 mb-4">Instruções de Instalação e Uso</h3>
+                    <p class="text-gray-300 mb-6">Após adquirir o Investe Gold, siga estes passos para executar o programa:</p>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-lg font-semibold text-gold-300 mb-2">1. Instalar Python no Termux</h4>
+                            <div class="code-block">
+                                <code>apt update && apt upgrade -y</code>
+                                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            </div>
+                            <div class="code-block mt-2">
+                                <code>apt install python -y</code>
+                                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-lg font-semibold text-gold-300 mb-2">2. Navegar até a pasta de downloads</h4>
+                            <div class="code-block">
+                                <code>cd storage/downloads/Gold</code>
+                                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            </div>
+                            <p class="text-gray-300 text-sm mt-2">Nota: Certifique-se de que o arquivo do Investe Gold está na pasta Downloads do seu dispositivo com o nome "Gold"</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-lg font-semibold text-gold-300 mb-2">3. Executar o servidor local</h4>
+                            <div class="code-block">
+                                <code>python -m http.server</code>
+                                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            </div>
+                            <p class="text-gray-300 text-sm mt-2">Isso iniciará um servidor local na porta 8000</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-lg font-semibold text-gold-300 mb-2">4. Acessar o Investe Gold</h4>
+                            <p class="text-gray-300 mb-2">Abra seu navegador e digite:</p>
+                            <div class="code-block">
+                                <code>localhost:8000</code>
+                                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            </div>
+                            <p class="text-gray-300 text-sm mt-2">Recarregue a página se necessário</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-lg font-semibold text-gold-300 mb-2">5. Senha de Acesso</h4>
+                            <p class="text-gray-300">Use a seguinte senha quando solicitado:</p>
+                            <div class="code-block">
+                                <code>241569</code>
+                                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gold-900 bg-opacity-20 p-6 rounded-lg border border-gold-700">
+                    <h4 class="text-lg font-semibold text-gold-300 mb-3">⚠️ Importante</h4>
+                    <ul class="text-gray-300 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-exclamation-circle text-gold-500 mr-2 mt-1"></i>
+                            <span>Mantenha o Termux aberto enquanto estiver usando o Investe Gold</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-exclamation-circle text-gold-500 mr-2 mt-1"></i>
+                            <span>Não feche a sessão do Termux durante o uso</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-exclamation-circle text-gold-500 mr-2 mt-1"></i>
+                            <span>Certifique-se de que seu dispositivo está conectado à internet na primeira execução</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16">
+                <a href="https://pay.cakto.com.br/fkjbyff_554431" class="btn-gold text-dark-900 font-semibold py-3 px-8 rounded-full text-center inline-block">Comprar Investe Gold</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-gold-900 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <span class="text-2xl font-bold text-gold-500"><i class="fas fa-coins mr-2"></i>Investe Gold</span>
+                    <p class="text-gray-400 mt-2">Simulador de Conta Bancária para Termux</p>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#" class="text-gray-400 hover:text-gold-500 transition">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gold-500 transition">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gold-500 transition">
+                        <i class="fab fa-telegram text-2xl"></i>
+                    </a>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400">© 2023 Investe Gold. Todos os direitos reservados.</p>
+                    <p class="text-gray-400 text-sm mt-1">Este é um aplicativo de simulação para fins educacionais e de entretenimento.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.previousElementSibling;
+            const textArea = document.createElement('textarea');
+            textArea.value = codeBlock.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            // Feedback visual
+            const originalText = button.textContent;
+            button.textContent = 'Copiado!';
+            setTimeout(() => {
+                button.textContent = originalText;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
